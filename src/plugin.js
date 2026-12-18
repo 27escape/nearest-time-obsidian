@@ -9,7 +9,11 @@ class NearestTimePlugin extends Plugin {
     this.addCommand({ id: 'insert-time-up', name: 'Insert time rounded up', editorCallback: (editor) => this.insert(editor, 'up') });
     this.addCommand({ id: 'whats-new', name: "What's new", callback: () => this.showNotes() });
 
-    this.registerEditorSuggest(new NowSuggest(this));
+    const suggest = new NowSuggest(this);
+    this.registerEditorSuggest(suggest);
+    // ahead of Obsidian's Slash commands menu, which otherwise takes every "/" (suggest.js)
+    const es = this.app.workspace.editorSuggest;
+    suggestFirst(es && es.suggests, suggest);
     this.addSettingTab(new NearestTimeSettingTab(this.app, this));
 
     this.app.workspace.onLayoutReady(() => this.checkNotes());

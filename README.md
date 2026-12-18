@@ -6,6 +6,8 @@ with your own format, prefix and suffix. Made for logs, meeting notes and timesh
 
 Works on desktop, phones and tablets. 100% local: it changes only the note you are typing in, and only when you ask.
 
+I know its a bit similar to some other time insertion plugins but this one works for me
+
 > [!NOTE]
 > **0.1.0:** first release. See [the release notes](docs/release-notes/0.1.0.md).
 >
@@ -15,6 +17,8 @@ Works on desktop, phones and tablets. 100% local: it changes only the note you a
 
 - **Type `/now`** at the start of a line or after a space: a small menu shows the time three ways (nearest, rounded
   down, rounded up). Pick one with Enter or a tap; `/now` is replaced by the time. Escape leaves what you typed.
+  With Obsidian's Slash commands plugin on, its menu shows while you type `/n` and `/no`; at `/now` the time menu
+  takes over. Any other `/…` still goes to Slash commands.
 - **Or use a command** from the command palette, a hotkey or the mobile toolbar:
   - *Nearest Time: Insert time*: rounded your default way
   - *Nearest Time: Insert time rounded down*: handy for start times

@@ -31,7 +31,8 @@ function fakeObsidian(saved) {
   const notices = [];
   class Plugin {
     constructor() {
-      this.app = { workspace: { onLayoutReady: (f) => (this.ready = f) } };
+      // Obsidian's own Slash commands menu is already in the list, ahead of plugins
+      this.app = { workspace: { onLayoutReady: (f) => (this.ready = f), editorSuggest: { suggests: [{ core: 'slash-commands' }] } } };
       this.manifest = { id: 'nearest-time', name: 'Nearest Time', version: '0.2.0' };
       this.commands = {};
       this.data = saved;
@@ -41,6 +42,7 @@ function fakeObsidian(saved) {
     }
     registerEditorSuggest(s) {
       this.suggest = s;
+      this.app.workspace.editorSuggest.suggests.push(s); // as Obsidian does: at the end
     }
     addSettingTab(t) {
       this.tab = t;
@@ -130,6 +132,13 @@ test('the /now menu: opens after a space, lists three times, replaces the trigge
   assert.match(ed.lines[0], /^- Call with Priya Shah \*\*\d\d:\d\d\*\*$/);
   assert.deepEqual(JSON.parse(JSON.stringify(ed.cursor)), { line: 0, ch: ed.lines[0].length });
   assert.equal(s.closed, true);
+});
+
+test('the /now menu goes ahead of Obsidian\u2019s Slash commands menu (0.1.0 bug)', async () => {
+  const { p } = await start({});
+  const list = p.app.workspace.editorSuggest.suggests;
+  assert.equal(list[0], p.suggest);
+  assert.equal(list.length, 2);
 });
 
 test('the /now menu stays shut inside a link and when turned off', async () => {

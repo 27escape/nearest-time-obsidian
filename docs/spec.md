@@ -28,7 +28,9 @@ What sets it apart from similar plugins: the rounding direction can be chosen ea
 
    The default direction is listed first. Enter (or a tap) replaces the trigger text with the chosen time; Escape
    closes the menu and leaves the text as typed. An empty trigger setting turns the menu off. Text such as
-   `https://a/now` or `/nowhere` doesn't open the menu.
+   `https://a/now` or `/nowhere` doesn't open the menu. Obsidian shows one such menu at a time, and its core Slash
+   commands plugin opens on any `/`: the time menu is put ahead of it, so at the exact trigger the time menu wins,
+   and every other `/…` still goes to Slash commands.
 
 ## Rounding
 

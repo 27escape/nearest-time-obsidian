@@ -14,6 +14,24 @@ function findTrigger(before, trigger) {
   return at === 0 || /\s/.test(before[at - 1]) ? at : -1;
 }
 
+/**
+ * Obsidian shows one menu as you type: the first in its list that opens. Its own Slash commands menu opens on any
+ * "/" and is listed before plugins, so it hid the /now menu (0.1.0 testing). Ours opens only on the exact trigger,
+ * so moving it to the front leaves Slash commands working for everything else. list: Obsidian's internal list
+ * (app.workspace.editorSuggest.suggests), not in its API: when it isn't there, nothing changes. Returns true when
+ * ours is first.
+ */
+function suggestFirst(list, suggest) {
+  if (!Array.isArray(list)) return false;
+  const i = list.indexOf(suggest);
+  if (i < 0) return false;
+  if (i > 0) {
+    list.splice(i, 1);
+    list.unshift(suggest);
+  }
+  return true;
+}
+
 /** The menu's choices: the default direction first, then the others in their usual order. */
 function menuOrder(direction) {
   const first = cleanDirection(direction);
