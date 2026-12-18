@@ -1,0 +1,10 @@
+{
+  "id": "nearest-time",
+  "name": "Nearest Time",
+  "version": "0.1.0",
+  "minAppVersion": "1.13.1",
+  "description": "Insert the current time rounded to 1, 5, 10, 15, 30 or 60 minutes (nearest, down or up), with your own format, prefix and suffix.",
+  "author": "Kevin Mulholland",
+  "authorUrl": "https://github.com/27escape",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,9 @@
+{
+  "interval": 15,
+  "direction": "nearest",
+  "format": "HH:mm",
+  "prefix": "**",
+  "suffix": "**",
+  "trigger": "/now",
+  "notesSeen": ""
+}

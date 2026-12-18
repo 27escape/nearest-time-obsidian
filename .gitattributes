@@ -1,0 +1,3 @@
+# The repo lives in OneDrive and is used from Windows and WSL: keep line endings as LF everywhere
+* text=auto eol=lf
+*.png binary

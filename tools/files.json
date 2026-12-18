@@ -1,0 +1,16 @@
+{
+  "header": "src/_header.js",
+  "manifest": "src/manifest.json",
+  "files": [
+    "src/round.js",
+    "src/format.js",
+    "src/settings-defs.js",
+    "src/settings-tab.js",
+    "src/suggest.js",
+    "src/whats-new.js",
+    "src/plugin.js"
+  ],
+  "main": "NearestTimePlugin",
+  "css": ["src/styles.css"],
+  "repo": "https://github.com/27escape/nearest-time-obsidian"
+}

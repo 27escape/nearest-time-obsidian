@@ -1,0 +1,11 @@
+# build output, personal data, local logs
+dist/
+data.json
+node_modules/
+.superpowers/
+
+# sample vault: keep its plugin settings, but not the files Obsidian writes when you open it
+!/sample vault/.obsidian/plugins/nearest-time/data.json
+/sample vault/.obsidian/workspace*.json
+/sample vault/.obsidian/graph.json
+/sample vault/.trash/

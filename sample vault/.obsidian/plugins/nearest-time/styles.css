@@ -1,0 +1,28 @@
+/* @css src/styles.css */
+/* Nearest Time: the /now menu, the settings preview and What's new. Theme variables only. */
+
+.nearest-time-choice {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--size-4-4);
+}
+
+.nearest-time-choice-text {
+  font-family: var(--font-monospace);
+}
+
+.nearest-time-choice-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.nearest-time-preview {
+  font-family: var(--font-monospace);
+  white-space: pre-wrap;
+}
+
+.nearest-time-release > summary {
+  cursor: pointer;
+  font-weight: var(--font-semibold);
+  padding: var(--size-4-1) 0;
+}
